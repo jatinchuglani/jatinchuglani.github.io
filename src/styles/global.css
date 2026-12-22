@@ -132,14 +132,30 @@ s.over {
   .flow > li::before { top: 0.15rem; left: -0.55rem; }
 }
 
-/* Test pipeline: reuses .flow, widens the fan-out step */
-.pipe { margin-bottom: 3.5rem; }
-@media (min-width: 52.01rem) { .pipe { grid-template-columns: 1fr 1.6fr 1fr 1fr; gap: 1.5rem; } }
-.lanes { display: grid; gap: 0.6rem; }
-.lanes li { position: relative; padding-left: 1rem; font-size: 1rem; line-height: 1.4; }
-.lanes li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.45rem; height: 0.45rem; background: var(--cobalt); }
-.lanes b { font: 700 1rem/1.4 var(--display); color: var(--ink); }
-.lanes span { display: block; color: var(--slate); }
+/* Test pipeline diagram */
+.diagram { margin: 0 0 3.5rem; }
+.diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.diagram .narrow { display: none; max-width: 26rem; }
+@media (max-width: 64rem) { .diagram .wide { display: none; } .diagram .narrow { display: block; } }
+.diagram .wire { fill: none; stroke: var(--cobalt); stroke-width: 2; }
+.diagram .loop { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.diagram .head { fill: var(--ink); }
+.diagram .node, .diagram .lane, .diagram .chip { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.diagram .node { fill: var(--paper); }
+.diagram .node.end { fill: var(--marker); }
+.diagram .hub { fill: var(--ink); }
+.diagram .label-bg { fill: var(--paper); }
+.diagram .t { font: 700 22px var(--display); fill: var(--ink); letter-spacing: -0.02em; }
+.diagram .t.sm { font-size: 18px; }
+.diagram .s { font: 15px var(--text); fill: var(--slate); }
+.diagram .inv { fill: var(--paper); }
+.diagram .s.inv { fill: #c9d1df; }
+.diagram .s.ink { fill: var(--ink); }
+.diagram .lbl { font: 600 15px var(--display); fill: var(--ink); }
+.diagram .pass .chip { fill: var(--cobalt); stroke: var(--cobalt); }
+.diagram .pass .t { fill: #fff; }
+.diagram .partial .chip { fill: var(--marker); }
+
 .tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0; margin-top: 0.7rem; font: 600 0.88rem/1.5 var(--display); color: var(--ink); }
 .tags li:not(:last-child)::after { content: '\00b7'; margin-inline: 0.45rem; color: var(--slate); }
 

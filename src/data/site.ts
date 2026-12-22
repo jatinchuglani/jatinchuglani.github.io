@@ -70,7 +70,7 @@ export const stack = [
   },
 ];
 
-// The pipeline diagram in "How I test agents". `lanes` renders as parallel checks inside a step.
+// Text version of the test pipeline, used in llms.txt. The diagram itself is components/TestDiagram.astro.
 export const pipeline = [
   { step: 'Ask', line: 'One prompt, fresh session, filters set and recorded.' },
   {
