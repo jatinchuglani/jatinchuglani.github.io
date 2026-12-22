@@ -53,15 +53,14 @@ const buildsLd = {
     <section class="section" aria-labelledby="testing">
       <h2 id="testing">How I test agents</h2>
       <div>
-        <ol class="pipe" aria-label="Test pipeline, run for every case">
-          {pipeline.map((p, i) => (
-            <li class={p.lanes ? 'fan' : undefined}>
-              <span class="n">Step {i + 1}</span>
+        <ol class="flow pipe" aria-label="Test pipeline, run for every case">
+          {pipeline.map((p) => (
+            <li>
               <h3>{p.step}</h3>
               {p.line && <p>{p.line}</p>}
               {p.lanes && (
                 <ul class="lanes">
-                  {p.lanes.map((l) => <li><b>{l.name}</b><p>{l.line}</p></li>)}
+                  {p.lanes.map((l) => <li><b>{l.name}</b> <span>{l.line}</span></li>)}
                 </ul>
               )}
             </li>

@@ -78,7 +78,7 @@ export const pipeline = [
     lanes: [
       { name: 'Agent panel', line: 'What the user sees. Charts exported from the canvas.' },
       { name: 'CLI', line: 'Raw payload: chart type, rows, answer.' },
-      { name: 'SAQL', line: 'Ground truth from the same dataset.' },
+      { name: 'SQL', line: 'Ground truth from the same dataset.' },
     ],
   },
   { step: 'Compare and score', line: 'Numbers, chart and filters must match. Pass, partial or fail, severity S1 to S3.' },
@@ -98,7 +98,7 @@ export const testing = [
   },
   {
     name: 'End-to-end regressions',
-    line: 'A script runs the Metadata Bridge wizard. A second script checks each translated calculated field and saves a report per run.',
+    line: 'One script clicks through the product wizard. A second checks each generated field and saves a report per run.',
   },
 ];
 

@@ -109,52 +109,39 @@ s.over {
 
 /* Flow */
 .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.stack li { padding-top: 1rem; border-top: 2px solid var(--ink); }
+.stack > li { padding-top: 1rem; border-top: 2px solid var(--ink); }
 .stack h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.4rem; }
 .stack p { font-size: 1rem; line-height: 1.45; color: var(--slate); }
 .stack .doc-link { margin-top: 0.6rem; font-weight: 600; }
 .stack .doc-link a { color: var(--ink); }
 @media (max-width: 52rem) { .stack { grid-template-columns: 1fr; gap: 1.5rem; } }
 .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: none; }
-.flow li { position: relative; padding-top: 1.6rem; border-top: 2px solid var(--ink); }
-.flow li::before {
+.flow > li { position: relative; padding-top: 1.6rem; border-top: 2px solid var(--ink); }
+.flow > li::before {
   content: ''; position: absolute; top: -0.55rem; left: 0;
   width: 1rem; height: 1rem; background: var(--cobalt);
 }
-.flow li:last-child::before { background: var(--marker); outline: 2px solid var(--ink); }
+.flow > li:last-child::before { background: var(--marker); outline: 2px solid var(--ink); }
 .flow h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.4rem; }
 .flow p { font-size: 1rem; line-height: 1.45; color: var(--slate); }
-.flow li:last-child p { color: var(--ink); }
+.flow > li:last-child p { color: var(--ink); }
 .flow-note { margin-top: 2rem; }
 @media (max-width: 52rem) {
   .flow { grid-template-columns: 1fr; gap: 1.5rem; }
-  .flow li { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 0 1.5rem; }
-  .flow li::before { top: 0.15rem; left: -0.55rem; }
+  .flow > li { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 0 1.5rem; }
+  .flow > li::before { top: 0.15rem; left: -0.55rem; }
 }
 
-/* Test pipeline */
-.pipe { display: grid; grid-template-columns: 1fr 2fr 1.2fr 1fr; gap: 1.75rem; margin-bottom: 3rem; }
-.pipe > li { position: relative; border: 2px solid var(--ink); background: #fff; padding: 1rem; }
-.pipe > li:last-child { background: var(--marker); }
-.pipe > li:not(:last-child)::after {
-  content: '\2192'; position: absolute; top: 50%; right: -1.45rem; transform: translateY(-50%);
-  font: 700 1.3rem/1 var(--display); color: var(--cobalt);
-}
-.pipe .n { display: block; margin-bottom: 0.4rem; font: 700 0.75rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cobalt); }
-.pipe > li:last-child .n { color: var(--ink); }
-.pipe h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
-.pipe p { font-size: 0.95rem; line-height: 1.4; color: var(--slate); }
-.pipe > li:last-child p { color: var(--ink); }
-.lanes { display: grid; gap: 0.5rem; }
-.lanes li { background: var(--paper); border-left: 4px solid var(--cobalt); padding: 0.4rem 0.6rem; }
-.lanes b { display: block; font: 700 0.95rem/1.2 var(--display); }
-.lanes p { font-size: 0.88rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-.tags li { font: 600 0.8rem/1 var(--display); padding: 0.35rem 0.55rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
-@media (max-width: 52rem) {
-  .pipe { grid-template-columns: 1fr; gap: 2rem; }
-  .pipe > li:not(:last-child)::after { content: '\2193'; top: auto; bottom: -1.65rem; right: auto; left: 1rem; transform: none; }
-}
+/* Test pipeline: reuses .flow, widens the fan-out step */
+.pipe { margin-bottom: 3.5rem; }
+@media (min-width: 52.01rem) { .pipe { grid-template-columns: 1fr 1.6fr 1fr 1fr; gap: 1.5rem; } }
+.lanes { display: grid; gap: 0.6rem; }
+.lanes li { position: relative; padding-left: 1rem; font-size: 1rem; line-height: 1.4; }
+.lanes li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.45rem; height: 0.45rem; background: var(--cobalt); }
+.lanes b { font: 700 1rem/1.4 var(--display); color: var(--ink); }
+.lanes span { display: block; color: var(--slate); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 0; margin-top: 0.7rem; font: 600 0.88rem/1.5 var(--display); color: var(--ink); }
+.tags li:not(:last-child)::after { content: '\00b7'; margin-inline: 0.45rem; color: var(--slate); }
 
 /* Footer */
 .footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--slate); }
