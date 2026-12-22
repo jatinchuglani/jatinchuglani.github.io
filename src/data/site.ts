@@ -70,22 +70,35 @@ export const stack = [
   },
 ];
 
+// The pipeline diagram in "How I test agents". `lanes` renders as parallel checks inside a step.
+export const pipeline = [
+  { step: 'Ask', line: 'One prompt, fresh session, filters set and recorded.' },
+  {
+    step: 'Run it three ways',
+    lanes: [
+      { name: 'Agent panel', line: 'What the user sees. Charts exported from the canvas.' },
+      { name: 'CLI', line: 'Raw payload: chart type, rows, answer.' },
+      { name: 'SAQL', line: 'Ground truth from the same dataset.' },
+    ],
+  },
+  { step: 'Compare and score', line: 'Numbers, chart and filters must match. Pass, partial or fail, severity S1 to S3.' },
+  { step: 'Log and rerun', line: 'One tracker row per case. Rerun after each patch.' },
+];
+
 export const testing = [
   {
-    name: 'Three checks per answer',
-    line: 'Scripts drive the real agent panel in the browser, replay the same prompt through the CLI for the raw payload, and check every number against a SAQL query on the same data.',
-  },
-  {
     name: 'Eval matrix',
-    line: '71 cases across 8 areas: correctness, filter and tab context, chart fidelity, honest "can\'t answer", row-level security, speed, follow-ups, surfaces. Pass bars, severity and a failure category on every miss.',
+    line: '71 cases in 8 areas. P1 cases block beta.',
+    tags: ['Correctness', 'Filter context', 'Charts', 'Honest "can\'t answer"', 'Row-level security', 'Speed', 'Follow-ups', 'Surfaces'],
   },
   {
     name: 'Break-it rounds',
-    line: 'Adversarial prompts: fake metrics and IDs, delete requests, prompt injection, pushback on made-up figures, cross-user leak probes.',
+    line: 'I try to make the agent lie, leak or delete.',
+    tags: ['Fake metrics', 'Fake IDs', 'Delete requests', 'Prompt injection', 'Made-up figures', 'Cross-user leaks'],
   },
   {
     name: 'End-to-end regressions',
-    line: 'A driver clicks through the Metadata Bridge wizard, then an examiner checks every translated calculated field and keeps a report per run. Rerun after each patch.',
+    line: 'A script runs the Metadata Bridge wizard. A second script checks each translated calculated field and saves a report per run.',
   },
 ];
 

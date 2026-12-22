@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, builds, stack, testing, flow } from '../data/site';
+import { site, builds, stack, pipeline, testing, flow } from '../data/site';
 
 const { github, linkedin, email } = site.links;
 
@@ -53,10 +53,29 @@ const buildsLd = {
     <section class="section" aria-labelledby="testing">
       <h2 id="testing">How I test agents</h2>
       <div>
+        <ol class="pipe" aria-label="Test pipeline, run for every case">
+          {pipeline.map((p, i) => (
+            <li class={p.lanes ? 'fan' : undefined}>
+              <span class="n">Step {i + 1}</span>
+              <h3>{p.step}</h3>
+              {p.line && <p>{p.line}</p>}
+              {p.lanes && (
+                <ul class="lanes">
+                  {p.lanes.map((l) => <li><b>{l.name}</b><p>{l.line}</p></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
         <ul class="stack tests">
-          {testing.map((t) => <li><h3>{t.name}</h3><p>{t.line}</p></li>)}
+          {testing.map((t) => (
+            <li>
+              <h3>{t.name}</h3>
+              <p>{t.line}</p>
+              {t.tags && <ul class="tags">{t.tags.map((tag) => <li>{tag}</li>)}</ul>}
+            </li>
+          ))}
         </ul>
-        <p class="flow-note">Automated end to end. Speed cases run 3 times, median logged. Charts are exported straight from the canvas and checked image by image.</p>
       </div>
     </section>
 
