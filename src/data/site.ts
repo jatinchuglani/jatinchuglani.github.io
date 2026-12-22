@@ -49,7 +49,15 @@ export const builds = [
 ];
 
 export const stack = [
-  { name: 'Agents', line: 'Shipped the CRM Analytics subagent. Parallel subagents for research and review.' },
+  {
+    name: 'Agents',
+    line: 'Shipped the CRM Analytics subagent. Parallel subagents for research and review.',
+    docs: {
+      label: 'CRM Analytics subagent setup docs',
+      summary: 'Public Salesforce documentation for setting up the CRM Analytics subagent.',
+      href: 'https://help.salesforce.com/s/articleView?id=analytics.bi_mcp_coworker_setup.htm&type=5',
+    },
+  },
   { name: 'Harnesses', line: 'Claude Code setups: skills, hooks, memory, scheduled jobs.' },
   {
     name: 'MCP',
