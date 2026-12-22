@@ -88,7 +88,7 @@ export const pipeline = [
 export const testing = [
   {
     name: 'Eval matrix',
-    line: '71 cases in 8 areas. P1 cases block beta.',
+    line: '71 cases in 8 areas. Must-pass cases block a release.',
     tags: ['Correctness', 'Filter context', 'Charts', 'Honest "can\'t answer"', 'Row-level security', 'Speed', 'Follow-ups', 'Surfaces'],
   },
   {
