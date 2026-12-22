@@ -10,7 +10,7 @@ export const site = {
   // Used for structured data and llms.txt, not shown on the page.
   jobTitle: 'Senior AI Product Manager',
   employer: { name: 'Salesforce', url: 'https://www.salesforce.com' },
-  topics: ['AI agents', 'Model Context Protocol (MCP)', 'CRM Analytics', 'Analytics', 'Product management'],
+  topics: ['AI agents', 'Agent evals and testing', 'Model Context Protocol (MCP)', 'CRM Analytics', 'Analytics', 'Product management'],
   // Search Console verification token (the part after "google-site-verification="). Empty hides the tag.
   googleVerification: 'UTQPBXsgSesNJsZ_2hsAGY-QSzWQj0Jy86oJ08zslog',
   ogAlt: 'Jatin Chuglani, senior AI product manager at Salesforce',
@@ -59,6 +59,25 @@ export const stack = [
       summary: 'Public Salesforce documentation for the CRM Analytics MCP server.',
       href: 'https://help.salesforce.com/s/articleView?id=analytics.bi_mcp_coworker_overview.htm&type=5',
     },
+  },
+];
+
+export const testing = [
+  {
+    name: 'Three checks per answer',
+    line: 'Scripts drive the real agent panel in the browser, replay the same prompt through the CLI for the raw payload, and check every number against a SAQL query on the same data.',
+  },
+  {
+    name: 'Eval matrix',
+    line: '71 cases across 8 areas: correctness, filter and tab context, chart fidelity, honest "can\'t answer", row-level security, speed, follow-ups, surfaces. Pass bars, severity and a failure category on every miss.',
+  },
+  {
+    name: 'Break-it rounds',
+    line: 'Adversarial prompts: fake metrics and IDs, delete requests, prompt injection, pushback on made-up figures, cross-user leak probes.',
+  },
+  {
+    name: 'End-to-end regressions',
+    line: 'A driver clicks through the Metadata Bridge wizard, then an examiner checks every translated calculated field and keeps a report per run. Rerun after each patch.',
   },
 ];
 

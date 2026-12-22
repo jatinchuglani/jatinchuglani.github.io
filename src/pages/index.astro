@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, builds, stack, flow } from '../data/site';
+import { site, builds, stack, testing, flow } from '../data/site';
 
 const { github, linkedin, email } = site.links;
 
@@ -48,6 +48,16 @@ const buildsLd = {
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="section" aria-labelledby="testing">
+      <h2 id="testing">How I test agents</h2>
+      <div>
+        <ul class="stack tests">
+          {testing.map((t) => <li><h3>{t.name}</h3><p>{t.line}</p></li>)}
+        </ul>
+        <p class="flow-note">Automated end to end. Speed cases run 3 times, median logged. Charts are exported straight from the canvas and checked image by image.</p>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="builds">

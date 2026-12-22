@@ -114,6 +114,7 @@ s.over {
 .stack p { font-size: 1rem; line-height: 1.45; color: var(--slate); }
 .stack .doc-link { margin-top: 0.6rem; font-weight: 600; }
 .stack .doc-link a { color: var(--ink); }
+@media (min-width: 52.01rem) { .stack.tests { grid-template-columns: repeat(2, 1fr); row-gap: 1.75rem; } }
 @media (max-width: 52rem) { .stack { grid-template-columns: 1fr; gap: 1.5rem; } }
 .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; counter-reset: none; }
 .flow li { position: relative; padding-top: 1.6rem; border-top: 2px solid var(--ink); }
