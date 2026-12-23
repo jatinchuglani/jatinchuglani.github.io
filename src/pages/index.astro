@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import TestDiagram from '../components/TestDiagram.astro';
 import IdeaDiagram from '../components/IdeaDiagram.astro';
 import AccessDiagram from '../components/AccessDiagram.astro';
-import { site, builds, hobbies, stack, testing, flow, idea } from '../data/site';
+import { site, builds, stack, testing, flow, idea } from '../data/site';
 
 const { github, linkedin, medium, email } = site.links;
 // Base64 so the raw HTML never contains the address. A script rebuilds the mailto link in the browser.
@@ -104,22 +104,7 @@ const buildsLd = {
         <ol class="flow">
           {flow.map((f) => <li><h3>{f.step}</h3><p>{f.line}</p></li>)}
         </ol>
-        <p class="flow-note">The skills are public: <a href={builds[0].href}>see them on GitHub</a>.</p>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="fun">
-      <h2 id="fun">Other fun stuff</h2>
-      <ul class="builds">
-        {hobbies.map((b) => (
-          <li>
-            <a href={b.href}>
-              <h3>{b.name}</h3>
-              <div><p>{b.what}</p><small>{b.meta}</small></div>
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   </div>
 </Base>

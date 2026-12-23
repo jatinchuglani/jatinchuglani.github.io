@@ -38,25 +38,10 @@ export const builds = [
   },
 ];
 
-export const hobbies = [
-  {
-    name: 'shortcut-deck',
-    what: 'Turn a phone into a Mac controller over Wi-Fi. No app, no dependencies.',
-    meta: 'Python, PWA',
-    href: 'https://github.com/jatinchuglani/shortcut-deck',
-  },
-  {
-    name: 'exercise-timer',
-    what: 'Interval timer in the browser with color-coded phases.',
-    meta: 'HTML, JavaScript',
-    href: 'https://github.com/jatinchuglani/exercise-timer',
-  },
-];
-
 export const stack = [
   {
     name: 'Agents',
-    line: 'Shipped the CRM Analytics subagent. Parallel subagents for research and review.',
+    line: 'Shipped the CRM Analytics subagent.',
     docs: {
       label: 'CRM Analytics subagent setup docs',
       summary: 'Public Salesforce documentation for setting up the CRM Analytics subagent.',
@@ -94,12 +79,12 @@ export const testing = [
   {
     name: 'Eval matrix',
     line: '71 cases in 8 areas. Must-pass cases block a release.',
-    tags: ['Correctness', 'Filter context', 'Charts', 'Honest "can\'t answer"', 'Row-level security', 'Speed', 'Follow-ups', 'Surfaces'],
+    tags: ['Correctness', 'Filter context', 'Row-level security', 'Honest "can\'t answer"'],
   },
   {
     name: 'Break-it rounds',
     line: 'I try to make the agent lie, leak or delete.',
-    tags: ['Fake metrics', 'Fake IDs', 'Delete requests', 'Prompt injection', 'Made-up figures', 'Cross-user leaks'],
+    tags: ['Fake metrics', 'Delete requests', 'Prompt injection', 'Cross-user leaks'],
   },
   {
     name: 'End-to-end regressions',

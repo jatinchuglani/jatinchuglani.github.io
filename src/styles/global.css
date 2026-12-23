@@ -78,19 +78,6 @@ s.over {
 .section > h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
 @media (max-width: 40rem) { .section { grid-template-columns: 1fr; } }
 
-/* Work list */
-.work-list a {
-  display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem 2rem;
-  padding-block: 1.75rem; border-bottom: 1px solid var(--rule); text-decoration: none;
-}
-.work-list li:first-child a { padding-top: 0; }
-.work-list h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.1; }
-.work-list a:hover h3, .work-list a:focus-visible h3 { text-decoration: underline; text-decoration-color: var(--cobalt); text-decoration-thickness: 0.1em; text-underline-offset: 0.15em; }
-.work-list .ledger { gap: 0.4rem 1rem; }
-.work-list .ledger dd { font-size: 1.15rem; }
-.tag { font-family: var(--display); font-size: 0.8rem; font-weight: 600; background: var(--ink); color: var(--paper); padding: 0.15rem 0.5rem; border-radius: 3px; margin-left: 0.6rem; vertical-align: middle; }
-@media (max-width: 40rem) { .work-list a { grid-template-columns: 1fr; } }
-
 /* Builds */
 .builds a {
   display: grid; grid-template-columns: 1fr 1.3fr; gap: 0.5rem 2rem;
@@ -126,7 +113,6 @@ s.over {
 .flow h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.4rem; }
 .flow p { font-size: 1rem; line-height: 1.45; color: var(--slate); }
 .flow > li:last-child p { color: var(--ink); }
-.flow-note { margin-top: 2rem; }
 @media (max-width: 52rem) {
   .flow { grid-template-columns: 1fr; gap: 1.5rem; }
   .flow > li { border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 0 1.5rem; }
@@ -172,17 +158,6 @@ s.over {
 /* Footer */
 .footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--slate); }
 .footer a { color: var(--ink); }
-
-/* Case study */
-.case { padding-block: clamp(2rem, 6vw, 4rem) 4rem; }
-.case .back { font-family: var(--display); font-weight: 600; }
-.case h1 { margin-top: 2rem; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.75rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 18ch; }
-.case .ledger { margin-top: 2.5rem; max-width: 46rem; }
-.case .meta { margin-top: 1.5rem; color: var(--slate); font-family: var(--display); font-weight: 600; }
-.prose { margin-top: 3rem; max-width: 40rem; }
-.prose h2 { font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 0.6rem; }
-.prose p, .prose li { margin: 0 0 0.9rem; }
-.prose ul { padding-left: 1.2rem; list-style: disc; }
 
 /* One orchestrated moment: the hero mark-up. Everything else is static. */
 @media (prefers-reduced-motion: no-preference) {

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, builds, hobbies, stack, pipeline, testing, idea } from '../data/site';
+import { site, builds, stack, pipeline, testing, idea } from '../data/site';
 
 // Plain-text summary for AI answer engines (llmstxt.org format). Built from site.ts so it never drifts.
 export const GET: APIRoute = () => {
@@ -30,10 +30,6 @@ export const GET: APIRoute = () => {
     '## Builds',
     '',
     ...builds.map((b) => `- [${b.name}](${b.href}): ${b.what} (${b.meta})`),
-    '',
-    '## Other fun stuff',
-    '',
-    ...hobbies.map((b) => `- [${b.name}](${b.href}): ${b.what} (${b.meta})`),
     '',
     ...(docs.length ? ['## Documentation', '', ...docs, ''] : []),
     '## Links',
