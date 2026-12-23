@@ -15,8 +15,9 @@ const laneY = [22, 142, 262]; // lane tops, height 76, centers +38
 const verdictY = [96, 158, 220]; // verdict tops, height 44, centers +22
 // Narrow layout geometry
 const colX = [0, 125, 250]; // column lefts, width 110, centers +55
+const d = (n: number) => `--d:${n}s`; // reveal delay, in order: prompt, wires, lanes, wires, compare, wires, verdicts, loop
 ---
-<figure class="diagram">
+<figure class="diagram" data-anim>
   <svg class="wide" viewBox="0 0 960 380" role="img" aria-labelledby="td-title td-desc">
     <title id="td-title">How each test case runs</title>
     <desc id="td-desc">A prompt runs three ways: in the agent panel, through the CLI, and as a SQL query. The three results meet in a comparison of numbers, chart and filters, which scores the case pass, partial or fail. Each case gets a tracker row and is rerun after each patch.</desc>
@@ -26,33 +27,39 @@ const colX = [0, 125, 250]; // column lefts, width 110, centers +55
       </marker>
     </defs>
 
-    {laneY.map((y) => <path class="wire" d={`M150 175 C190 175 190 ${y + 38} 230 ${y + 38}`} />)}
-    {laneY.map((y) => <path class="wire" d={`M450 ${y + 38} C490 ${y + 38} 490 175 530 175`} />)}
-    {verdictY.map((y) => <path class="wire" d={`M700 175 C740 175 740 ${y + 22} 780 ${y + 22}`} />)}
-    <path class="loop" d="M855 264 V354 H75 V228" marker-end="url(#td-arrow)" />
-    <rect class="label-bg" x="330" y="340" width="320" height="28" />
-    <text class="lbl" x="490" y="359" text-anchor="middle">Log a row, rerun after each patch</text>
+    {laneY.map((y, i) => <path class="wire" pathLength="1" style={d(0.25 + i * 0.1)} d={`M150 175 C190 175 190 ${y + 38} 230 ${y + 38}`} />)}
+    {laneY.map((y, i) => <path class="wire" pathLength="1" style={d(0.95 + i * 0.1)} d={`M450 ${y + 38} C490 ${y + 38} 490 175 530 175`} />)}
+    {verdictY.map((y, i) => <path class="wire" pathLength="1" style={d(1.45 + i * 0.1)} d={`M700 175 C740 175 740 ${y + 22} 780 ${y + 22}`} />)}
+    <g class="st" style={d(2.1)}>
+      <path class="loop" d="M855 264 V354 H75 V228" marker-end="url(#td-arrow)" />
+      <rect class="label-bg" x="330" y="340" width="320" height="28" />
+      <text class="lbl" x="490" y="359" text-anchor="middle">Log a row, rerun after each patch</text>
+    </g>
 
-    <rect class="node" x="0" y="130" width="150" height="90" />
-    <text class="t" x="18" y="166">Prompt</text>
-    <text class="s" x="18" y="190">Fresh session,</text>
-    <text class="s" x="18" y="208">filters recorded</text>
+    <g class="st" style={d(0)}>
+      <rect class="node" x="0" y="130" width="150" height="90" />
+      <text class="t" x="18" y="166">Prompt</text>
+      <text class="s" x="18" y="190">Fresh session,</text>
+      <text class="s" x="18" y="208">filters recorded</text>
+    </g>
 
     {lanes.map((l, i) => (
-      <g>
+      <g class="st" style={d(0.55 + i * 0.1)}>
         <rect class="lane" x="230" y={laneY[i]} width="220" height="76" />
         <text class="t sm" x="248" y={laneY[i] + 32}>{l.name}</text>
         <text class="s" x="248" y={laneY[i] + 56}>{l.sub}</text>
       </g>
     ))}
 
-    <rect class="hub" x="530" y="130" width="170" height="90" />
-    <text class="t inv" x="548" y="166">Compare</text>
-    <text class="s inv" x="548" y="190">Numbers, chart</text>
-    <text class="s inv" x="548" y="208">and filters match?</text>
+    <g class="st" style={d(1.15)}>
+      <rect class="hub" x="530" y="130" width="170" height="90" />
+      <text class="t inv" x="548" y="166">Compare</text>
+      <text class="s inv" x="548" y="190">Numbers, chart</text>
+      <text class="s inv" x="548" y="208">and filters match?</text>
+    </g>
 
     {verdicts.map((v, i) => (
-      <g class={v.cls}>
+      <g class={`st ${v.cls}`} style={d(1.7 + i * 0.1)}>
         <rect class="chip" x="780" y={verdictY[i]} width="150" height="44" />
         <text class="t sm" x="855" y={verdictY[i] + 28} text-anchor="middle">{v.name}</text>
       </g>
@@ -63,17 +70,19 @@ const colX = [0, 125, 250]; // column lefts, width 110, centers +55
     <title id="tdn-title">How each test case runs</title>
     <desc id="tdn-desc">A prompt runs three ways: in the agent panel, through the CLI, and as a SQL query. The three results meet in a comparison of numbers, chart and filters, which scores the case pass, partial or fail. Each case gets a tracker row and is rerun after each patch.</desc>
 
-    {colX.map((x) => <path class="wire" d={`M180 70 C180 100 ${x + 55} 100 ${x + 55} 130`} />)}
-    {colX.map((x) => <path class="wire" d={`M${x + 55} 226 C${x + 55} 258 180 258 180 290`} />)}
-    {colX.map((x) => <path class="wire" d={`M180 370 C180 400 ${x + 55} 400 ${x + 55} 430`} />)}
-    <path class="loop" d="M180 478 V538" />
+    {colX.map((x, i) => <path class="wire" pathLength="1" style={d(0.25 + i * 0.1)} d={`M180 70 C180 100 ${x + 55} 100 ${x + 55} 130`} />)}
+    {colX.map((x, i) => <path class="wire" pathLength="1" style={d(0.95 + i * 0.1)} d={`M${x + 55} 226 C${x + 55} 258 180 258 180 290`} />)}
+    {colX.map((x, i) => <path class="wire" pathLength="1" style={d(1.45 + i * 0.1)} d={`M180 370 C180 400 ${x + 55} 400 ${x + 55} 430`} />)}
+    <path class="loop st" style={d(2.1)} d="M180 478 V538" />
 
-    <rect class="node" x="0" y="0" width="360" height="70" />
-    <text class="t" x="18" y="32">Prompt</text>
-    <text class="s" x="18" y="55">Fresh session, filters recorded</text>
+    <g class="st" style={d(0)}>
+      <rect class="node" x="0" y="0" width="360" height="70" />
+      <text class="t" x="18" y="32">Prompt</text>
+      <text class="s" x="18" y="55">Fresh session, filters recorded</text>
+    </g>
 
     {lanes.map((l, i) => (
-      <g>
+      <g class="st" style={d(0.55 + i * 0.1)}>
         <rect class="lane" x={colX[i]} y="130" width="110" height="96" />
         <text class="t sm" x={colX[i] + 12} y="162">{l.name === 'Agent panel' ? 'Panel' : l.name}</text>
         <text class="s" x={colX[i] + 12} y="186">{l.narrow[0]}</text>
@@ -81,19 +90,23 @@ const colX = [0, 125, 250]; // column lefts, width 110, centers +55
       </g>
     ))}
 
-    <rect class="hub" x="0" y="290" width="360" height="80" />
-    <text class="t inv" x="18" y="322">Compare</text>
-    <text class="s inv" x="18" y="348">Numbers, chart and filters match?</text>
+    <g class="st" style={d(1.15)}>
+      <rect class="hub" x="0" y="290" width="360" height="80" />
+      <text class="t inv" x="18" y="322">Compare</text>
+      <text class="s inv" x="18" y="348">Numbers, chart and filters match?</text>
+    </g>
 
     {verdicts.map((v, i) => (
-      <g class={v.cls}>
+      <g class={`st ${v.cls}`} style={d(1.7 + i * 0.1)}>
         <rect class="chip" x={colX[i]} y="430" width="110" height="48" />
         <text class="t sm" x={colX[i] + 55} y="460" text-anchor="middle">{v.name}</text>
       </g>
     ))}
 
-    <rect class="node end" x="0" y="538" width="360" height="70" />
-    <text class="t" x="18" y="568">Log and rerun</text>
-    <text class="s ink" x="18" y="592">One row per case, rerun after each patch</text>
+    <g class="st" style={d(2.2)}>
+      <rect class="node end" x="0" y="538" width="360" height="70" />
+      <text class="t" x="18" y="568">Log and rerun</text>
+      <text class="s ink" x="18" y="592">One row per case, rerun after each patch</text>
+    </g>
   </svg>
 </figure>

@@ -1,0 +1,76 @@
+---
+// "What Break it found": the same question answered two ways. Wide and narrow versions.
+const rows = [
+  { label: 'Query the dashboard in place', mid: 'Live dashboard data', midN: ['Live', 'dashboard'], out: 'Sees only their own team', ok: true },
+  { label: 'Copy the data somewhere else', mid: 'Copy of the data', midN: ['Copy of', 'the data'], out: 'Manager access rules lost', ok: false },
+];
+const nodesW = [{ x: 0, w: 160 }, { x: 215, w: 160 }, { x: 430, w: 180 }, { x: 665, w: 295 }];
+const desc = 'Two ways to answer a manager\'s question. Querying the dashboard in place, the manager sees only their own team. Copying the data somewhere else loses the manager access rules.';
+---
+<figure class="diagram solo access" data-anim>
+  <svg class="wide" viewBox="0 0 960 232" role="img" aria-labelledby="ac-title ac-desc">
+    <title id="ac-title">Why copying data loses access rules</title>
+    <desc id="ac-desc">{desc}</desc>
+    <defs>
+      <marker id="ac-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="head" />
+      </marker>
+    </defs>
+    {rows.map((r, ri) => {
+      const y0 = ri * 128;
+      return (
+        <g class="row" style={`--i:${ri * 2}`}>
+          <text class="lbl" x="0" y={y0 + 16}>{r.label}</text>
+          <rect class="node" x={nodesW[0].x} y={y0 + 30} width={nodesW[0].w} height="62" />
+          <text class="nt" x={nodesW[0].x + nodesW[0].w / 2} y={y0 + 67} text-anchor="middle">Manager asks</text>
+          <rect class="node" x={nodesW[1].x} y={y0 + 30} width={nodesW[1].w} height="62" />
+          <text class="nt" x={nodesW[1].x + nodesW[1].w / 2} y={y0 + 67} text-anchor="middle">AI agent</text>
+          <rect class="node" x={nodesW[2].x} y={y0 + 30} width={nodesW[2].w} height="62" />
+          <text class="nt" x={nodesW[2].x + nodesW[2].w / 2} y={y0 + 67} text-anchor="middle">{r.mid}</text>
+          <rect class={r.ok ? 'hub' : 'node end'} x={nodesW[3].x} y={y0 + 30} width={nodesW[3].w} height="62" />
+          <g class={`glyph ${r.ok ? 'inv' : 'ink'}`} transform={`translate(${nodesW[3].x + 14} ${y0 + 49})`}>
+            {r.ok ? <path d="M4 12 L10 18 L21 6" /> : <path d="M5 5 L19 19 M19 5 L5 19" />}
+          </g>
+          <text class={`nt ${r.ok ? 'inv' : ''}`} x={nodesW[3].x + 48} y={y0 + 67}>{r.out}</text>
+          {[0, 1, 2].map((k) => (
+            <path class="flow" d={`M${nodesW[k].x + nodesW[k].w + 6} ${y0 + 61} H${nodesW[k + 1].x - 8}`} marker-end="url(#ac-arrow)" />
+          ))}
+        </g>
+      );
+    })}
+  </svg>
+
+  <svg class="narrow" viewBox="0 0 360 304" role="img" aria-labelledby="acn-title acn-desc">
+    <title id="acn-title">Why copying data loses access rules</title>
+    <desc id="acn-desc">{desc}</desc>
+    <defs>
+      <marker id="acn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="head" />
+      </marker>
+    </defs>
+    {rows.map((r, ri) => {
+      const y0 = ri * 160;
+      const xs = [0, 128, 256];
+      const lines = [['Manager', 'asks'], ['AI', 'agent'], r.midN];
+      return (
+        <g class="row" style={`--i:${ri * 2}`}>
+          <text class="lbl" x="0" y={y0 + 14}>{r.label}</text>
+          {xs.map((x, k) => (
+            <g>
+              <rect class="node" x={x} y={y0 + 26} width="104" height="52" />
+              {lines[k].map((ln, j) => <text class="nt" x={x + 52} y={y0 + 47 + j * 18} text-anchor="middle">{ln}</text>)}
+            </g>
+          ))}
+          <path class="flow" d={`M110 ${y0 + 52} H122`} marker-end="url(#acn-arrow)" />
+          <path class="flow" d={`M238 ${y0 + 52} H250`} marker-end="url(#acn-arrow)" />
+          <path class="flow" d={`M308 ${y0 + 82} V${y0 + 96}`} marker-end="url(#acn-arrow)" />
+          <rect class={r.ok ? 'hub' : 'node end'} x="0" y={y0 + 98} width="360" height="44" />
+          <g class={`glyph ${r.ok ? 'inv' : 'ink'}`} transform={`translate(14 ${y0 + 108})`}>
+            {r.ok ? <path d="M4 12 L10 18 L21 6" /> : <path d="M5 5 L19 19 M19 5 L5 19" />}
+          </g>
+          <text class={`nt ${r.ok ? 'inv' : ''}`} x="50" y={y0 + 126}>{r.out}</text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>

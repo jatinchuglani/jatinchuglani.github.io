@@ -14,7 +14,7 @@ const { title, description = site.description, noindex = false, jsonLd = [] } = 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, senior AI product manager`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL('/og.png', site.url).href;
-const sameAs = [site.links.github, site.links.linkedin].filter(Boolean);
+const sameAs = [site.links.github, site.links.linkedin, site.links.medium].filter(Boolean);
 
 const person = {
   '@type': 'Person',
@@ -69,6 +69,7 @@ const graph = {
     <meta name="twitter:image" content={og} />
     <meta name="twitter:image:alt" content={site.ogAlt} />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -78,6 +79,8 @@ const graph = {
       <span>
         {site.links.github && <a href={site.links.github}>GitHub</a>}
         {site.links.linkedin && <> <a href={site.links.linkedin}>LinkedIn</a></>}
+        {site.links.medium && <> <a href={site.links.medium}>Writing (pre-AI)</a></>}
+        {site.links.email && <> <a href="#" data-e={Buffer.from(site.links.email).toString('base64')} hidden>Email</a></>}
       </span>
     </footer>
   </body>

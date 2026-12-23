@@ -1,0 +1,76 @@
+---
+// "How I take an idea to leadership": a rising staircase, one step per stage. Wide and narrow versions.
+import { idea } from '../data/site';
+
+const W = 225, GAP = 20, BOTTOM = 350;
+const heights = [190, 228, 266, 304];
+// 24x24 line glyphs, one per step: blocks, lightning, screen with play, shield with check.
+const glyphs = [
+  '<rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><rect x="8" y="3" width="8" height="8"/>',
+  '<path d="M13 2 L4 14 H11 L10 22 L20 9 H13 Z"/>',
+  '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 8 L15 11 L10 14 Z"/><path d="M8 21 H16"/>',
+  '<path d="M12 2 L20 5 V11 C20 16 16 20 12 22 C8 20 4 16 4 11 V5 Z"/><path d="M8 12 L11 15 L16 9"/>',
+];
+const cards = idea.steps.map((st, i) => {
+  const x = i * (W + GAP);
+  const h = heights[i];
+  return { ...st, i, x, top: BOTTOM - h, last: i === idea.steps.length - 1 };
+});
+const NH = 128, NGAP = 14;
+const ncards = idea.steps.map((st, i) => ({ ...st, i, y: i * (NH + NGAP), last: i === idea.steps.length - 1 }));
+const desc = `Four steps of rising stakes: ${idea.steps.map((s) => s.step).join(', ')}. ${idea.steps.map((s) => s.line).join(' ')}`;
+---
+<figure class="diagram solo" data-anim>
+  <svg class="wide" viewBox="0 0 960 400" role="img" aria-labelledby="id-title id-desc">
+    <title id="id-title">{idea.title}</title>
+    <desc id="id-desc">{desc}</desc>
+    <defs>
+      <marker id="id-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="head" />
+      </marker>
+    </defs>
+
+    {cards.map((c) => (
+      <g class="card" style={`--i:${c.i}`}>
+        <rect class={c.last ? 'hub' : 'lane'} x={c.x} y={c.top} width={W} height={BOTTOM - c.top} />
+        <text class={`n ${c.last ? 'inv' : ''}`} x={c.x + 16} y={c.top + 26}>{`0${c.i + 1}`}</text>
+        <text class={`t ${c.last ? 'inv' : ''}`} x={c.x + 16} y={c.top + 54}>{c.step}</text>
+        {c.wide.map((ln, k) => <text class={`s ${c.last ? 'inv' : ''}`} x={c.x + 16} y={c.top + 82 + k * 21}>{ln}</text>)}
+        <g class={`glyph ${c.last ? 'inv' : ''}`} transform={`translate(${c.x + W - 40} ${c.top + 10})`} set:html={glyphs[c.i]} />
+        <text class={`tag ${c.last ? 'inv' : ''}`} x={c.x + 16} y={BOTTOM - 14}>{c.tag.toUpperCase()}</text>
+      </g>
+    ))}
+
+    <g class="stamp">
+      <rect class="chip win" x={cards[3].x} y="3" width="130" height="34" />
+      <text class="t sm" x={cards[3].x + 65} y="26" text-anchor="middle">{idea.outcome}</text>
+    </g>
+
+    <g class="axis">
+      <path class="loop" d="M0 378 H952" marker-end="url(#id-arrow)" />
+      <rect class="label-bg" x="330" y="364" width="300" height="28" />
+      <text class="lbl" x="480" y="383" text-anchor="middle">{idea.axis}</text>
+    </g>
+  </svg>
+
+  <svg class="narrow" viewBox="0 0 360 554" role="img" aria-labelledby="idn-title idn-desc">
+    <title id="idn-title">{idea.title}</title>
+    <desc id="idn-desc">{desc}</desc>
+    {ncards.map((c) => (
+      <g class="card" style={`--i:${c.i}`}>
+        <rect class={c.last ? 'hub' : 'lane'} x="0" y={c.y} width="360" height={NH} />
+        <text class={`n ${c.last ? 'inv' : ''}`} x="18" y={c.y + 26}>{`0${c.i + 1}`}</text>
+        <text class={`t ${c.last ? 'inv' : ''}`} x="52" y={c.y + 28}>{c.step}</text>
+        {c.short.map((ln, k) => <text class={`s ${c.last ? 'inv' : ''}`} x="18" y={c.y + 56 + k * 20}>{ln}</text>)}
+        <g class={`glyph ${c.last ? 'inv' : ''}`} transform={`translate(${c.last ? 200 : 316} ${c.y + 12})`} set:html={glyphs[c.i]} />
+        <text class={`tag ${c.last ? 'inv' : ''}`} x="18" y={c.y + NH - 12}>{c.tag.toUpperCase()}</text>
+        {c.last && (
+          <g class="stamp">
+            <rect class="chip win" x="238" y={c.y + 10} width="108" height="32" />
+            <text class="t sm" x="292" y={c.y + 32} text-anchor="middle">{idea.outcome}</text>
+          </g>
+        )}
+      </g>
+    ))}
+  </svg>
+</figure>

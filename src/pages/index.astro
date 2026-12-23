@@ -1,9 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import TestDiagram from '../components/TestDiagram.astro';
-import { site, builds, stack, testing, flow } from '../data/site';
+import IdeaDiagram from '../components/IdeaDiagram.astro';
+import AccessDiagram from '../components/AccessDiagram.astro';
+import { site, builds, hobbies, stack, testing, flow, idea } from '../data/site';
 
-const { github, linkedin, email } = site.links;
+const { github, linkedin, medium, email } = site.links;
+// Base64 so the raw HTML never contains the address. A script rebuilds the mailto link in the browser.
+const emailB64 = email ? Buffer.from(email).toString('base64') : '';
 
 const buildsLd = {
   '@type': 'ItemList',
@@ -26,6 +30,7 @@ const buildsLd = {
     <header class="hero">
       <h1>{site.first}<br />{site.last}</h1>
       <p class="role">{site.role}</p>
+      <p class="frame">{site.frame}</p>
       <dl class="ledger" aria-label="How I decide">
         <dt>Chose</dt><dd><mark>Markdown files and working prototypes</mark></dd>
         <dt>Over</dt><dd><s class="over">Slide decks and <span style="white-space:nowrap">20-page</span> specs</s></dd>
@@ -34,9 +39,21 @@ const buildsLd = {
       <p class="links">
         {github && <a href={github}>GitHub</a>}
         {linkedin && <a href={linkedin}>LinkedIn</a>}
-        {email && <a href={`mailto:${email}`}>Email</a>}
+        {medium && <a href={medium}>Writing (pre-AI)</a>}
+        {emailB64 && <a href="#" data-e={emailB64} hidden>Email</a>}
       </p>
     </header>
+
+    <section class="section" aria-labelledby="idea">
+      <h2 id="idea">{idea.title}</h2>
+      <div>
+        <p class="idea-lede">{idea.premise}</p>
+        <IdeaDiagram />
+        <h3 class="idea-sub">What "Break it" found</h3>
+        <AccessDiagram />
+        <p class="idea-result">{idea.result} <a href={stack[0].docs!.href}>See the public setup docs</a>.</p>
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="stack">
       <h2 id="stack">Hands-on with</h2>
@@ -90,5 +107,36 @@ const buildsLd = {
         <p class="flow-note">The skills are public: <a href={builds[0].href}>see them on GitHub</a>.</p>
       </div>
     </section>
+
+    <section class="section" aria-labelledby="fun">
+      <h2 id="fun">Other fun stuff</h2>
+      <ul class="builds">
+        {hobbies.map((b) => (
+          <li>
+            <a href={b.href}>
+              <h3>{b.name}</h3>
+              <div><p>{b.what}</p><small>{b.meta}</small></div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </Base>
+
+<script>
+  // Reveal diagrams when they scroll into view. The .js class (set in the head) gates the hidden start state.
+  const figs = document.querySelectorAll<HTMLElement>('.diagram[data-anim]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    figs.forEach((f) => io.observe(f));
+  } else {
+    figs.forEach((f) => f.classList.add('in'));
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[data-e]').forEach((a) => {
+    a.href = 'mailto:' + atob(a.dataset.e!);
+    a.hidden = false;
+  });
+</script>
