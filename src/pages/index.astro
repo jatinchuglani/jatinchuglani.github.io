@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import TestDiagram from '../components/TestDiagram.astro';
 import IdeaDiagram from '../components/IdeaDiagram.astro';
-import AccessDiagram from '../components/AccessDiagram.astro';
 import { site, builds, stack, testing, flow, idea } from '../data/site';
 
 const { github, linkedin, medium, email } = site.links;
@@ -49,8 +48,6 @@ const buildsLd = {
       <div>
         <p class="idea-lede">{idea.premise}</p>
         <IdeaDiagram />
-        <h3 class="idea-sub">What "Break it" found</h3>
-        <AccessDiagram />
         <p class="idea-result">{idea.result} <a href={stack[0].docs!.href}>See the public setup docs</a>.</p>
       </div>
     </section>
